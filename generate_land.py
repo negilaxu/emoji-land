@@ -3,22 +3,23 @@ from termcolor import colored
 from noise import pnoise2
 
 def generate_land(rows=10, cols=10):
-    data = ['a', 'b', 'c', 'd',
-            'e', 'f']
+    data = ['-', '#', '₹', '!', '-', '.', ',', '#']
+    seed = random.randint(0, 100)
+    land = ''
+
     print(f'Generate a landscape which is {cols} by {rows}')
     for row in range(rows):
-        row_string = ''
-
         for col in range(cols):
-            n = pnoise2(row/ rows, col/ cols)
-            print(n)
+            n = pnoise2(row/ rows, col/ cols, base=seed)
+            n *= 10
+            n = round(n)
+            n = n % len(data)
 
-            r = random.choice(data)
-            row_string = row_string + r
-
-        print(row_string)
+            land += data[n]
+        land += '\n'
 
     print('Finished generating landscape')
+    return land
 
 def ask_for_number(question):
     tries = 0
@@ -40,4 +41,6 @@ def ask_for_number(question):
 rows = ask_for_number('How many cols? ')
 cols = ask_for_number('How many rows? ')
 
-generate_land(cols, rows)
+output = generate_land(cols, rows)
+
+print(output)
