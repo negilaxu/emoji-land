@@ -2,16 +2,16 @@ import random
 from termcolor import colored
 from noise import pnoise2
 
-def generate_land(rows=10, cols=10):
-    data = ['-', '#', '₹', '!', '-', '.', ',', '#']
+def generate_land(rows=10, cols=10, noise_level=10):
+    data = ["🏔", "🌲", "🌲", "🏡", "🌲", "🌾", "🌴", "🌴", "🌴", "🏖", "🌊", "🌊", "🌊", "🌊", "🏖",  "🌴", "🌴", "🌴", "🏢", "🌲", "🌲",  "🌲"]
     seed = random.randint(0, 100)
     land = ''
 
     print(f'Generate a landscape which is {cols} by {rows}')
     for row in range(rows):
         for col in range(cols):
-            n = pnoise2(row/ rows, col/ cols, base=seed)
-            n *= 10
+            n = pnoise2(row/ rows, col/ cols, base=seed, octaves=5)
+            n *= noise_level
             n = round(n)
             n = n % len(data)
 
@@ -37,10 +37,10 @@ def ask_for_number(question):
     print(colored('.....', 'red'))
     quit()
 
+if __name__ == '__main__':
+    rows = ask_for_number('How many cols? ')
+    cols = ask_for_number('How many rows? ')
 
-rows = ask_for_number('How many cols? ')
-cols = ask_for_number('How many rows? ')
+    output = generate_land(cols, rows)
 
-output = generate_land(cols, rows)
-
-print(output)
+    print(output)
