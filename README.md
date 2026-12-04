@@ -27,3 +27,13 @@ python save_to_file.py
 
 ## Preview
 ![Preview of a landscape generated from `outputs/emoji-land-250.txt`](assets/preview.png)
+
+## Project structure
+
+```text
+emoji-land/
+├── assets/           # README images
+├── outputs/          # Generated landscape files
+├── generate_land.py  # Interactive landscape generator
+├── save_to_file.py   # Generates and saves multiple landscapes
+└── README.md
