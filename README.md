@@ -24,16 +24,17 @@ python generate_land.py
 ```bash
 python save_to_file.py
 ```
-
-## Preview
-![Preview of a landscape generated from `outputs/emoji-land-250.txt`](assets/preview.png)
-
 ## Project structure
 
 ```text
 emoji-land/
-├── assets/           # README images
-├── outputs/          # Generated landscape files
+├── assets/           # Preview Image
+├── outputs/          # Generated landscape files (Generated when save_to_file.py executed)
 ├── generate_land.py  # Interactive landscape generator
 ├── save_to_file.py   # Generates and saves multiple landscapes
 └── README.md
+```
+
+## Preview
+![Preview of a landscape generated from `outputs/emoji-land-250.txt`](assets/preview.png)
+
